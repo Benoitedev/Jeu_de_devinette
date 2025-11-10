@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu de Devinette</title>
+    <link rel="stylesheet" href="./public/css/style.css">
+</head>
+
+<body>
+    <h1>Jeu de Devinette</h1>
+    <p id="levelInfo"></p>
+    <p>Entre ton nombre :</p>
+
+    <input type="number" id="guess">
+    <button id="valider">Valider</button>
+    <button id="rejouer" style="display:none;">Rejouer</button>
+
+    <p id="message"></p>
+
+    <script src="js/GameController.js"></script>
+    <script>
+        // Récupère le niveau depuis l'URL ou met Level 0 par défaut
+        const urlParams = new URLSearchParams(window.location.search);
+        const level = parseInt(urlParams.get('level')) || 0;
+        startGame(level);
+    </script>
+</body>
+
+</html>
